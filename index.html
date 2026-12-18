@@ -26,7 +26,7 @@ dialog{margin:0;max-height:none;max-width:none;border:0;padding:0;background:#05
 #nav button span:before{content:attr(data-num);font:600 12px Arial;color:#aec8ec;letter-spacing:.06em;margin-right:9px}
 #res{font:600 11px Arial;letter-spacing:.065em;border:1px solid #ffffff80;border-radius:4px;padding:1px 5px}
 @media(max-width:1020px){#nav button{flex-basis:125px}#sceneTools .zoom{display:none}#text{max-width:50vw}#nav img{height:61px}}
-@media(max-width:650px){#turn{padding:0 10px!important;font-size:13px}#sceneTools #pictures{padding:0 10px;font-size:13px}#sceneTools #pictures svg{display:none}#nav button{flex-basis:112px}#nav img{height:54px}.label h1{font-size:20px;letter-spacing:.018em}#nav button span:before{margin-right:4px}.index{font-size:12px}#sceneTools{gap:4px}.row{align-items:end}}
+@media(max-width:650px){#turn{padding:0 10px!important;font-size:13px}#sceneTools #pictures{padding:0 10px;font-size:13px}#sceneTools #pictures svg{display:none}#nav button{flex-basis:126px}#nav img{height:54px}.label h1{font-size:20px;letter-spacing:.018em}#nav button span:before{margin-right:4px}.index{font-size:12px}#sceneTools{gap:4px}.row{align-items:end}}
 @media(max-width:390px){#sceneTools #center{display:none}.label h1{font-size:18px}}
 @media(max-height:560px){#nav button{flex-basis:auto}.label h1{font-size:17px}}
 </style></head>
@@ -40,7 +40,7 @@ dialog{margin:0;max-height:none;max-width:none;border:0;padding:0;background:#05
 <dialog id="detail" aria-label="展厅高清细节"><img id="photo" alt=""><div class="photoTop"><strong id="caption"></strong><div class="actions glass"><button id="out" title="缩小" aria-label="缩小"></button><button id="in" title="放大" aria-label="放大"></button><button id="one" title="复位" aria-label="复位"></button><button id="close" title="返回全景" aria-label="返回全景"></button></div></div><button id="back" class="circle" aria-label="上一幅"></button><button id="forth" class="circle" aria-label="下一幅"></button><div id="count" class="glass"></div></dialog>
 <script>
 'use strict'
-const data={"v0":"view0.jpg","t0":"t0.jpg","door_open":"door_open.jpg","entry_open":"entry_open.jpg","sideBoth":"sideBoth.jpg","straight":"straight.jpg","v1":"view1.jpg","t1":"t1.jpg","gate":"gate.jpg","bands":"bands.jpg","sample":"sample.jpg","star":"star.jpg","pair":"pair.jpg","percept":"percept.jpg","v2":"view2.jpg","t2":"t2.jpg","hall":"hall.jpg","fusion":"fusion.jpg","trim":"trim.jpg","camFull":"camFull.jpg","computer":"computer.jpg","pcb":"pcb.jpg","window":"window.jpg","turn":"turn.jpg","angle":"angle.jpg","v3":"view3.jpg","t3":"t3.jpg","system":"system.jpg","junction":"junction.jpg","viewC":"viewC.jpg","instruments":"instruments.jpg","micro17":"micro17.jpg","micro":"micro.jpg","v4":"view4.jpg","t4":"t4.jpg","panelD":"panelD.jpg","new6":"new6.jpg","portal4":"portal4.jpg","v5":"view5.jpg","t5":"t5.jpg","spread":"spread.jpg","print":"print.jpg","booklet":"booklet.jpg","v6":"view6.jpg","t6":"t6.jpg","passage":"passage.jpg","viewF":"viewF.jpg"}, rooms=[["P1","品牌序章","感知、计算、系统、决策，四张图版展开参观线索。",8,-4,91,7,5.98,1.23,["door_open","entry_open","sideBoth","straight"],"看右墙",100.5,-5,93],["P2","光电感知","四角星托起光学样品，视线沿着展托转向光电感知展墙。",-8,-5,89,16,5.7,3.14,["gate","bands","sample","star","pair","percept"],"看蓝星",-54,-4,86],["P3","复合成像与计算","从同一景物的两种影像，走向信号处理与计算整机。",13,-2,90,3,4.14,3.85,["hall","fusion","trim","camFull","computer","pcb","window","turn","angle"],"看镜头",11,26,39],["P4","系统验证","从采集、比对到复核，一次测试如何得到可信的结果？",2.8,-7,90,4,2.22,3.14,["system","junction","viewC","instruments","micro17","micro"],"看展品",20,-24,57],["P5","数据与决策","转角的双面展龛让光学部件从两个方向都能被看见。",16,-5,74,25,1.8,2.12,["panelD","new6","portal4"],"看展龛",33,-6,58],["P6","品牌文化","求真立本，创新破界。入口的四角星在这里再次出现。",-23,-5,58,-24,1.86,2.71,["spread","print","booklet"],"看圆台",-42,-5,51],["P7b","出口通道","一侧是分册与星蓝圆台，另一侧是离厅导视。",0,2,67,0,1.01,0.622,["passage","viewF"],"看导视",-20,4,56]], titles={"viewF":"出口导视","hall":"感知与计算展墙","turn":"转入主展厅","angle":"回望入口","door_open":"从这里开始","entry_open":"从序章到实物","sideBoth":"入口转角","straight":"卓越致远","bands":"洞见世界，应需而行","sample":"光学样品与图卡","star":"从蓝星到展墙","gate":"感知展区全貌","pair":"光学样品陈列","percept":"入口与感知展区","fusion":"两种观察方式","trim":"长筒镜头","camFull":"复合成像展龛","computer":"计算展区全貌","pcb":"板卡阵列","window":"便携计算设备","system":"系统验证展区","junction":"计算与系统验证","viewC":"连续展柜","instruments":"展品组合","micro17":"测控环与主机","micro":"精密转台与光谱快检","panelD":"数据与决策展区","new6":"装调影像与展龛","portal4":"转角双面展龛","spread":"品牌墙与装调影像","print":"核心价值观","booklet":"资料陈列","passage":"出口导视"};
+const data={"v0":"view0.jpg","t0":"t0.jpg","door_open":"door_open.jpg","entry_open":"entry_open.jpg","sideBoth":"sideBoth.jpg","straight":"straight.jpg","v1":"view1.jpg","t1":"t1.jpg","gate":"gate.jpg","bands":"bands.jpg","sample":"sample.jpg","star":"star.jpg","pair":"pair.jpg","percept":"percept.jpg","v2":"view2.jpg","t2":"t2.jpg","hall":"hall.jpg","fusion":"fusion.jpg","trim":"trim.jpg","camFull":"camFull.jpg","computer":"computer.jpg","pcb":"pcb.jpg","window":"window.jpg","turn":"turn.jpg","angle":"angle.jpg","v3":"view3.jpg","t3":"t3.jpg","system":"system.jpg","junction":"junction.jpg","viewC":"viewC.jpg","instruments":"instruments.jpg","micro17":"micro17.jpg","micro":"micro.jpg","v4":"view4.jpg","t4":"t4.jpg","panelD":"panelD.jpg","new6":"new6.jpg","portal4":"portal4.jpg","v5":"view5.jpg","t5":"t5.jpg","spread":"spread.jpg","print":"print.jpg","booklet":"booklet.jpg","v6":"view6.jpg","t6":"t6.jpg","passage":"passage.jpg","viewF":"viewF.jpg"}, rooms=[["P1","品牌序章","感知、计算、系统、决策，四张图版展开参观线索。",8,-3,91,-32,5.98,1.23,["door_open","entry_open","sideBoth","straight"],"看右墙",100.5,-5,93],["P2","光电感知","四角星托起光学样品，视线沿着展托转向光电感知展墙。",-8,-5,89,16,5.7,3.14,["gate","bands","sample","star","pair","percept"],"看蓝星",-54,-4,86],["P3","复合成像与计算","从同一景物的两种影像，走向信号处理与计算整机。",13,-2,90,3,4.14,3.85,["hall","fusion","trim","camFull","computer","pcb","window","turn","angle"],"看镜头",11,26,39],["P4","系统验证","从采集、比对到复核，一次测试如何得到可信的结果？",2.8,-7,90,4,2.22,3.14,["system","junction","viewC","instruments","micro17","micro"],"看展品",20,-24,57],["P5","数据与决策","转角的双面展龛让光学部件从两个方向都能被看见。",16,-5,74,25,1.8,2.12,["panelD","new6","portal4"],"看展龛",33,-6,58],["P6","品牌文化","求真立本，创新破界。入口的四角星在这里再次出现。",-23,-5,58,-24,1.86,2.71,["spread","print","booklet"],"看圆台",-42,-5,51],["P7b","出口通道","一侧是分册与星蓝圆台，另一侧是离厅导视。",0,2,67,0,1.01,0.622,["passage","viewF"],"看导视",-20,4,56]], titles={"viewF":"出口导视","hall":"感知与计算展墙","turn":"转入主展厅","angle":"回望入口","door_open":"从这里开始","entry_open":"从序章到实物","sideBoth":"入口转角","straight":"卓越致远","bands":"洞见世界，应需而行","sample":"光学样品与图卡","star":"从蓝星到展墙","gate":"感知展区全貌","pair":"光学样品陈列","percept":"入口与感知展区","fusion":"两种观察方式","trim":"长筒镜头","camFull":"复合成像展龛","computer":"计算展区全貌","pcb":"板卡阵列","window":"便携计算设备","system":"系统验证展区","junction":"计算与系统验证","viewC":"连续展柜","instruments":"展品组合","micro17":"测控环与主机","micro":"精密转台与光谱快检","panelD":"数据与决策展区","new6":"装调影像与展龛","portal4":"转角双面展龛","spread":"品牌墙与装调影像","print":"核心价值观","booklet":"资料陈列","passage":"出口导视"};
 const $=id=>document.getElementById(id),stage=$('stage'),nav=$('nav'),detail=$('detail'),photo=$('photo'),rad=Math.PI/180,cap=(x,a,b)=>Math.min(b,Math.max(a,x)),pad=n=>String(n).padStart(2,'0')
 const ico={play:'M7 4l13 8-13 8Z',pause:'M8 5v14 M16 5v14',more:'M5 12h14M12 5v14',less:'M5 12h14',full:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',close:'M5 5l14 14M19 5L5 19',exit:'M3 9h6V3M15 3v6h6M3 15h6v6M15 21v-6h6',hide:'M3 3l18 18 M9 5Q16 3 22 12l-3 4 M6 7l-4 5q6 9 14 6 M10 10a3 3 0 0 0 4 4',show:'M2 12q10-15 20 0q-10 15-20 0M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0',center:'M3 12h4M17 12h4M12 3v4M12 17v4M20 12a8 8 0 1 1-16 0a8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0a1 1 0 1 1 2 0',pictures:'M3 4h18v16H3Z M3 17l6-6 4 4 3-3 5 5 M17 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0',back:'M15 5l-7 7 7 7',forth:'M9 5l7 7-7 7',swipe:'M5 9l-3 3 3 3M19 9l3 3-3 3M2 12h20M14 5q-2-2-4 0M14 19q-2 2-4 0'}
 const art=n=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ico[n]+'"/></svg>'
@@ -93,7 +93,7 @@ function home(){
 
  yaw=(r<.9?s[6]:s[3])*rad;tilt=s[4]*rad
  view=cap(2*Math.atan(Math.tan(s[5]*rad/2)*1.55/r)/rad,s[5]*.81,r<1?105:s[5]+12)
- if(r<.85&&ix===5){view=94}
+ if(r<.85&&ix===0)view=104; if(r<.85&&ix===5){view=94}
  if(r<.85&&ix===6){view=97}
  spotlight=false;$('turn').textContent=s[10]
  paint()
@@ -145,7 +145,7 @@ function go(i,play=false){
  im.onload=()=>{
   if(token!==request)return
   try{upload(im);$('res').textContent=im.width>=6000?'HD':'360°';cache=ix;home();stage.style.opacity=1;$('fallback').hidden=true;$('waiting').hidden=true;$('veil').classList.remove('loading')
-   if(!hasStarted){hasStarted=true;$('hint').innerHTML=art('swipe')+(matchMedia('(pointer:coarse)').matches?'滑动环视 · 双指缩放':'拖动环视 · 滚轮缩放');$('hint').classList.add('on');setTimeout(()=>$('hint').classList.remove('on'),3200)}
+   if(!hasStarted){hasStarted=true;$('hint').innerHTML=art('swipe')+(matchMedia('(pointer:coarse)').matches?'滑动环视 · 双指缩放 · 可横屏':'拖动环视 · 滚轮缩放');$('hint').classList.add('on');setTimeout(()=>$('hint').classList.remove('on'),3200)}
    if(play){yaw-=rad*13;paint();playback(true)} if(im.width<6000){const hd=new Image();hd.onload=()=>{if(token!==request||broken)return;try{upload(hd);paint();$('res').textContent='HD'}catch{}};hd.src=data['v'+ix]}
   }catch{fallback()}
  }
@@ -202,7 +202,7 @@ window.onkeydown=e=>{
  if(key==='+'||key==='=')zoom(.87);if(key==='-')zoom(1.14)
  if(key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('auto').click()}
  if(key==='h'||key==='H')mask(!document.body.classList.contains('quiet'))
- if(key==='Home')go(0)
+ if(key==='Home')go(0);if(/^[1-7]$/.test(key))go(Number(key)-1)
 }
 stage.onwebglcontextlost=e=>{e.preventDefault();stop();fallback()}
 stage.onwebglcontextrestored=()=>{try{setup();broken=false;stage.hidden=false;for(const k of ['center','less','more'])$(k).hidden=false;go(ix)}catch{fallback()}}
@@ -210,3 +210,4 @@ document.onvisibilitychange=()=>{if(document.hidden&&auto)stop()}
 try{setup()}catch{broken=true}
 go(0)
 </script></body></html>
+
