@@ -57,6 +57,40 @@ body.quiet #hint{opacity:0}
 @media(max-width:650px){#hint{top:calc(90px + env(safe-area-inset-top));font-size:13px;padding:10px 16px}}
 @media(max-height:560px){#hint{top:calc(34px + env(safe-area-inset-top));font-size:12px;gap:6px;padding:7px 11px}#hint svg{width:17px;height:17px}}
 @media(max-height:560px) and (max-width:620px){#hint{top:calc(80px + env(safe-area-inset-top))}}
+
+/* Show the gesture over the actual 360 canvas. The overlay never receives input. */
+#firstPan{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;visibility:hidden;
+ background:radial-gradient(ellipse 380px 235px at 50% 46%,rgba(245,247,250,.98) 0%,rgba(239,242,246,.88) 40%,rgba(227,232,238,.57) 100%);
+ -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+ transition:opacity .25s ease,visibility 0s linear .26s;color:#112f66}
+#firstPan.ready{opacity:1;visibility:visible;transition:opacity .22s ease}
+body.quiet #firstPan,body.touring #firstPan{display:none}
+#firstPan .lesson{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}
+#firstPan .motion{width:250px;height:98px;margin:0 auto 17px;position:relative}
+#firstPan svg{position:absolute;overflow:visible;left:0;top:0}
+#firstPan .arrows{width:100%;height:100%;stroke-width:2.5}
+#firstPan .cursor{width:86px;height:90px;left:82px;top:5px;stroke-width:2.55;filter:drop-shadow(0 3px 5px #17376821)}
+#firstPan .finger,#firstPan .touchText{display:none}
+#firstPan strong{font-size:clamp(21px,2vw,29px);font-weight:600;line-height:1.45;letter-spacing:.05em}
+#firstPan.ready .cursor{animation:panDemo 3.2s ease-in-out infinite}
+#firstPan.ready .halo{animation:touchDown 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes panDemo{0%,10%,100%{transform:translateX(0)}32%,38%{transform:translateX(38px)}70%,76%{transform:translateX(-38px)}}
+@keyframes touchDown{0%,45%,100%{transform:scale(.65);opacity:.6}16%,62%{transform:scale(1.42);opacity:0}17%,44%,63%,99%{opacity:0}}
+@media(pointer:coarse),(hover:none){
+ #firstPan .mouse,#firstPan .mouseText{display:none}
+ #firstPan .finger,#firstPan .touchText{display:inline}
+}
+@media(max-width:650px){
+ #firstPan{background:radial-gradient(ellipse 232px 186px at 50% 46%,rgba(246,248,251,.98),rgba(238,241,246,.9) 47%,rgba(228,232,238,.57))}
+ #firstPan .motion{transform:scale(.86);margin-bottom:9px}
+ #firstPan .mouseText{font-size:clamp(17px,5.4vw,21px)}
+}
+@media(max-height:560px){
+ #firstPan .lesson{top:45%;transform:translate(-50%,-50%) scale(.78)}
+ #firstPan .motion{margin-bottom:5px}
+}
+@media(max-height:355px){#firstPan .lesson{transform:translate(-50%,-50%) scale(.63)}}
+@media(prefers-reduced-motion:reduce){#firstPan.ready .cursor,#firstPan.ready .halo{animation:none}}
 </style></head>
 <body>
 <img id="fallback" alt="" hidden><canvas id="stage" aria-label="主展厅全景，可拖动环视，滚轮或双指缩放"></canvas><div id="veil"></div>
@@ -64,6 +98,24 @@ body.quiet #hint{opacity:0}
 <div class="actions glass"><button id="auto" title="自动导览" aria-label="自动导览" aria-pressed="false"></button><div class="line"></div><button id="hide" title="隐藏界面" aria-label="隐藏界面"></button><button id="full" title="全屏" aria-label="全屏"></button></div></header>
 <footer><div class="row"><div aria-live="polite"><div class="label"><div class="index"><div id="num"></div><span></span><b id="total"></b><div id="res">HD</div></div><h1 id="name"></h1></div><div id="text"></div></div>
 <div class="actions" id="sceneTools"><button class="zoom" id="less" title="缩小" aria-label="缩小"></button><button class="zoom" id="more" title="放大" aria-label="放大"></button><button id="center" title="恢复初始视角" aria-label="恢复初始视角"></button><button id="turn"></button><button id="pictures" title="查看高清细节"></button></div></div><nav id="nav" aria-label="选择漫游场景"></nav></footer>
+<div id="firstPan" hidden>
+ <div class="lesson">
+  <div class="motion" aria-hidden="true">
+   <svg class="arrows" viewBox="0 0 250 98"><path d="M46 44H6m12-12L6 44l12 12M204 44h40m-12-12 12 12-12 12"/></svg>
+   <svg class="cursor finger" viewBox="0 0 86 90">
+    <circle class="halo" cx="36" cy="19" r="15" stroke="#3158a0" stroke-width="1.6" fill="#4e75ba23"/>
+    <path fill="#fff" d="M30.5 49V19a5.5 5.5 0 0 1 11 0v18a5.4 5.4 0 0 1 10.8 0v3a5.3 5.3 0 0 1 10.6 0v5a5.1 5.1 0 0 1 10.2 0v13c0 8.7-5.8 13.1-7 21a2.5 2.5 0 0 1-2.5 2.2H37.2c-1.7 0-2.3-1.1-2.9-2.8-2-5.3-4.8-8.5-8.7-12.7L13 51.1c-4.3-5.7 1.7-11.4 7.7-7.1l9.8 8Z"/>
+    <path d="M41.5 37v6m10.8-3v5m10.6 0v3"/>
+   </svg>
+   <svg class="cursor mouse" viewBox="0 0 86 90">
+    <rect x="20.5" y="8" width="45" height="72" rx="22.5" fill="#fff"/>
+    <path d="M43 9a21.5 21.5 0 0 0-21.5 21.5V37H43Z" fill="currentColor" stroke="none"/>
+    <path d="M43 9v28M21 37h44"/><rect x="40.4" y="18" width="5.2" height="11.5" rx="2.6" fill="#fff" stroke-width="1.8"/>
+   </svg>
+  </div>
+  <strong class="touchText">左右滑动，环视展厅</strong><strong class="mouseText">按住鼠标左键，左右拖动</strong>
+ </div>
+</div>
 <div id="progress"></div><div class="glass" id="hint"></div><div id="waiting" class="glass" role="status">正在载入展厅</div><button id="reveal" class="glass" aria-label="显示界面" title="显示界面" hidden></button>
 <dialog id="detail" aria-label="展厅高清细节"><img id="photo" alt=""><div class="photoTop"><strong id="caption"></strong><div class="actions glass"><button id="out" title="缩小" aria-label="缩小"></button><button id="in" title="放大" aria-label="放大"></button><button id="one" title="复位" aria-label="复位"></button><button id="close" title="返回全景" aria-label="返回全景"></button></div></div><button id="back" class="circle" aria-label="上一幅"></button><button id="forth" class="circle" aria-label="下一幅"></button><div id="count" class="glass"></div></dialog>
 <script>
@@ -96,6 +148,20 @@ function setup(){
  for(const i of [gl.TEXTURE_MAG_FILTER,gl.TEXTURE_MIN_FILTER])gl.texParameteri(gl.TEXTURE_2D,i,gl.LINEAR)
 }
 
+const onboarding=$('firstPan')
+let needsPan=true
+function presentPan(){
+ if(!needsPan||broken||!hasStarted)return
+ onboarding.hidden=false
+ onboarding.classList.add('ready')
+}
+function finishPan(){
+ if(!needsPan||cache!==ix||broken||!hasStarted)return
+ needsPan=false
+ onboarding.classList.remove('ready')
+ onboarding.setAttribute('aria-hidden','true')
+ setTimeout(()=>{onboarding.hidden=true},280)
+}
 const hint=$('hint'),contacts=new Set(),IDLE_MS=2000,FIRST_MS=8000
 let idleTimer=0,firstTimer=0
 hint.innerHTML=art('swipe')+(matchMedia('(pointer:coarse)').matches?'滑动环视 · 双指缩放 · 可横屏':'拖动环视 · 滚轮缩放')
@@ -159,7 +225,7 @@ function home(){
  spotlight=false;$('turn').textContent=s[10]
  paint()
 }
-function fallback(){hideGuide();broken=true;$('fallback').src=data[rooms[ix][9][0]];$('fallback').hidden=false;stage.hidden=true;$('veil').classList.remove('loading');$('waiting').hidden=true;for(const k of ['center','less','more','turn','res'])$(k).hidden=true}
+function fallback(){onboarding.hidden=true;hideGuide();broken=true;$('fallback').src=data[rooms[ix][9][0]];$('fallback').hidden=false;stage.hidden=true;$('veil').classList.remove('loading');$('waiting').hidden=true;for(const k of ['center','less','more','turn','res'])$(k).hidden=true}
 function upload(im){
  let src=im,limit=soft?4096:gl.getParameter(gl.MAX_TEXTURE_SIZE)
  if(soft||im.width>limit){
@@ -183,7 +249,7 @@ function advance(now){
  frame=requestAnimationFrame(advance)
 }
 function playback(on){
- auto=on;start=0;cancelAnimationFrame(frame);$('progress').style.transform='scaleX(0)'
+ document.body.classList.toggle('touring',on);auto=on;start=0;cancelAnimationFrame(frame);$('progress').style.transform='scaleX(0)'
  $('auto').innerHTML=art(on?'pause':'play')+'<span>'+(on?'暂停导览':'自动导览')+'</span>'
  $('auto').setAttribute('aria-pressed',String(on));$('auto').title=on?'暂停导览':'自动导览';$('auto').setAttribute('aria-label',$('auto').title)
  if(on){hideGuide();frame=requestAnimationFrame(advance)}else waitForIdle()
@@ -206,7 +272,7 @@ function go(i,play=false){
  im.onload=()=>{
   if(token!==request)return
   try{upload(im);$('res').textContent=im.width>=6000?'HD':'360°';cache=ix;home();stage.style.opacity=1;$('fallback').hidden=true;$('waiting').hidden=true;$('veil').classList.remove('loading')
-   if(!hasStarted){hasStarted=true;showGuide(true)}else waitForIdle()
+   if(!hasStarted){hasStarted=true;showGuide(true)}else waitForIdle();presentPan()
    if(play){yaw-=rad*13;paint();playback(true)} if(im.width<6000){const hd=new Image();hd.onload=()=>{if(token!==request||broken)return;try{upload(hd);paint();$('res').textContent='HD'}catch{}};hd.src=data['v'+ix]}
   }catch{fallback()}
  }
@@ -231,7 +297,7 @@ function touch(el,move,scaleFn,tap){
  el.onpointerup=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(pts.size===0)tap(moved,e.clientX-initial,e)}
  el.onlostpointercapture=el.onpointercancel=e=>pts.delete(e.pointerId)
 }
-touch(stage,(x,y)=>{yaw-=x*rad*view/innerHeight;tilt=cap(tilt+y*rad*view/innerHeight,-1.5,1.5);paint(true)},k=>zoom(1/k),d=>{if(d<5)mask(!document.body.classList.contains('quiet'))})
+touch(stage,(x,y)=>{finishPan();yaw-=x*rad*view/innerHeight;tilt=cap(tilt+y*rad*view/innerHeight,-1.5,1.5);paint(true)},k=>{if(Math.abs(k-1)>.002)finishPan();zoom(1/k)},d=>{if(d<4&&(!needsPan||document.body.classList.contains('quiet')))mask(!document.body.classList.contains('quiet'))})
 let slide=0,z=1,dx=0,dy=0
 function align(){
  const w=photo.naturalWidth||1,h=photo.naturalHeight||1,r=Math.min(innerWidth/w,innerHeight/h)
