@@ -4,7 +4,7 @@
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="description" content="可宏振星主展厅 · 360° 空间设计漫游。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src 'self' data: blob:;style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';connect-src 'none';form-action 'none'">
-<link rel="preload" as="image" href="smallpano-02-dedca07e.jpg" media="(max-width: 900px), (pointer: coarse)"><style>
+<link rel="preload" as="image" href="smallpano-02-bfd4a273.jpg" media="(max-width: 900px), (pointer: coarse)"><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#060f20;color:white;font:16px/1.55 'Microsoft YaHei','PingFang SC',sans-serif;user-select:none;-webkit-user-select:none}button{color:inherit;font:inherit;border:0;cursor:pointer;background:none;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;padding:0}button:focus-visible{outline:2px solid white;outline-offset:4px}button:hover{background:#ffffff25}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #stage,#veil,#fallback{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}#stage{touch-action:none;cursor:grab}#stage:active{cursor:grabbing}#veil{opacity:0;background:#060f20;pointer-events:none;transition:opacity .36s}#veil.loading{opacity:.75;transition-duration:.16s}#fallback{pointer-events:none}
 header,footer{position:fixed;inset-inline:0;display:flex;pointer-events:none;transition:opacity .3s,transform .3s;--p:clamp(24px,3.2vw,68px);text-shadow:0 1px 7px #0611228c}
@@ -47,10 +47,20 @@ dialog{margin:0;max-height:none;max-width:none;border:0;padding:0;background:#05
 }
 @media(max-width:360px){#nav button span:before{display:none}#nav{gap:8px}#sceneTools button{font-size:12px!important}}
 @media(max-height:560px){#nav{margin-top:5px;gap:8px}#nav button{flex:0 0 auto}#nav button[aria-current=true] span:before{color:#183661}#nav button span{font-size:13px}#nav button span:before{margin-right:5px}}
+
+header{justify-content:flex-end}
+#nav button span:before{content:none;display:none}
+#nav button span{text-align:center;letter-spacing:.025em}
+#hint{display:flex;top:calc(100px + env(safe-area-inset-top));background:rgba(11,27,56,.69);border:1px solid rgba(255,255,255,.82);color:white;box-shadow:0 2px 12px #0a173122;transition:opacity .27s ease;z-index:2}
+#hint.on.resting{opacity:.83}
+body.quiet #hint{opacity:0}
+@media(max-width:650px){#hint{top:calc(90px + env(safe-area-inset-top));font-size:13px;padding:10px 16px}}
+@media(max-height:560px){#hint{top:calc(34px + env(safe-area-inset-top));font-size:12px;gap:6px;padding:7px 11px}#hint svg{width:17px;height:17px}}
+@media(max-height:560px) and (max-width:620px){#hint{top:calc(80px + env(safe-area-inset-top))}}
 </style></head>
 <body>
 <img id="fallback" alt="" hidden><canvas id="stage" aria-label="主展厅全景，可拖动环视，滚轮或双指缩放"></canvas><div id="veil"></div>
-<header><div id="brand"><svg viewBox="0 0 2630 2956" aria-hidden="true"><path d="M1598 2956 C1550 2396 1115 2055 56 1826 C0 1813 0 1788 56 1775 C1020 1546 1519 1021 1680 65 C1690 0 1719 0 1730 65 C1844 896 2134 1276 2577 1508 C2628 1520 2626 1540 2577 1550 C2085 1641 1758 2220 1705 2956Z"/></svg><b>可宏振星</b><span>BRYSTAR</span><i>主展厅</i></div>
+<header>
 <div class="actions glass"><button id="auto" title="自动导览" aria-label="自动导览" aria-pressed="false"></button><div class="line"></div><button id="hide" title="隐藏界面" aria-label="隐藏界面"></button><button id="full" title="全屏" aria-label="全屏"></button></div></header>
 <footer><div class="row"><div aria-live="polite"><div class="label"><div class="index"><div id="num"></div><span></span><b id="total"></b><div id="res">HD</div></div><h1 id="name"></h1></div><div id="text"></div></div>
 <div class="actions" id="sceneTools"><button class="zoom" id="less" title="缩小" aria-label="缩小"></button><button class="zoom" id="more" title="放大" aria-label="放大"></button><button id="center" title="恢复初始视角" aria-label="恢复初始视角"></button><button id="turn"></button><button id="pictures" title="查看高清细节"></button></div></div><nav id="nav" aria-label="选择漫游场景"></nav></footer>
@@ -58,7 +68,7 @@ dialog{margin:0;max-height:none;max-width:none;border:0;padding:0;background:#05
 <dialog id="detail" aria-label="展厅高清细节"><img id="photo" alt=""><div class="photoTop"><strong id="caption"></strong><div class="actions glass"><button id="out" title="缩小" aria-label="缩小"></button><button id="in" title="放大" aria-label="放大"></button><button id="one" title="复位" aria-label="复位"></button><button id="close" title="返回全景" aria-label="返回全景"></button></div></div><button id="back" class="circle" aria-label="上一幅"></button><button id="forth" class="circle" aria-label="下一幅"></button><div id="count" class="glass"></div></dialog>
 <script>
 'use strict'
-const data={"v0":"pano-02-dedca07e.jpg","t0":"thumb-0-6d32bf23.jpg","gate":"gate-a48e7f7c.jpg","bands":"bands-cabb9426.jpg","sample":"sample-15436e6a.jpg","star":"star-2b66c74c.jpg","pair":"pair-97c7684d.jpg","percept":"percept-5f8e9128.jpg","v1":"pano-05-c2c6a7a7.jpg","t1":"thumb-1-f614384c.jpg","panelD":"panelD-ad47dfb6.jpg","new6":"new6-f30fe990.jpg","portal4":"portal4-1fb672da.jpg","v2":"pano-07-403a731a.jpg","t2":"thumb-2-efdc02a9.jpg","passage":"passage-bbe4f5b0.jpg","viewF":"viewF-8a294919.jpg"}, rooms=[["P2","光电感知","四角星托起光学样品，视线沿着展托转向光电感知展墙。",-8,-5,89,16,5.7,3.14,["gate","bands","sample","star","pair","percept"],"看蓝星",-65,-5,104],["P5","数据与决策","转角的双面展龛让光学部件从两个方向都能被看见。",16,-5,74,25,1.8,2.12,["panelD","new6","portal4"],"看展龛",33,-6,58],["P7b","出口通道","沿着出口导视望去，门上的细线星纹呼应入口的蓝星。",0,-9,78,0,1.01,0.622,["passage","viewF"],"看导视",-20,4,56]], titles={"gate":"感知展区全貌","bands":"洞见世界，应需而行","sample":"光学样品与图卡","star":"从蓝星到展墙","pair":"光学样品陈列","percept":"入口与感知展区","panelD":"数据与决策展区","new6":"装调影像与展龛","portal4":"转角双面展龛","passage":"星纹门与资料展台","viewF":"出口导视"};
+const data={"v0":"pano-02-bfd4a273.jpg","t0":"thumb-0-6d32bf23.jpg","gate":"gate-a48e7f7c.jpg","bands":"bands-cabb9426.jpg","sample":"sample-15436e6a.jpg","star":"star-2b66c74c.jpg","pair":"pair-97c7684d.jpg","percept":"percept-5f8e9128.jpg","v1":"pano-05-55ee2d73.jpg","t1":"thumb-1-301605bd.jpg","panelD":"panelD-d7e56ae8.jpg","new6":"new6-343e45f9.jpg","portal4":"portal4-8fd04089.jpg","v2":"pano-07-0e329a1f.jpg","t2":"thumb-2-c8f4d212.jpg","passage":"passage-d3f6b50e.jpg","viewF":"viewF-3aa329aa.jpg"}, rooms=[["P2","视角1","",-8,-5,89,16,5.7,3.14,["gate","bands","sample","star","pair","percept"],"看蓝星",-65,-5,104],["P5","视角2","",16,-5,74,25,1.8,2.12,["panelD","new6","portal4"],"看展龛",33,-6,58],["P7b","视角3","",0,-9,78,0,1.01,0.622,["passage","viewF"],"看导视",-20,4,56]], titles={"gate":"感知展区全貌","bands":"洞见世界，应需而行","sample":"光学样品与图卡","star":"从蓝星到展墙","pair":"光学样品陈列","percept":"入口与感知展区","panelD":"数据与决策展区","new6":"装调影像与展龛","portal4":"转角双面展龛","passage":"星纹门与资料展台","viewF":"出口导视"};
 const $=id=>document.getElementById(id),stage=$('stage'),nav=$('nav'),detail=$('detail'),photo=$('photo'),rad=Math.PI/180,cap=(x,a,b)=>Math.min(b,Math.max(a,x)),pad=n=>String(n).padStart(2,'0')
 const ico={play:'M7 4l13 8-13 8Z',pause:'M8 5v14 M16 5v14',more:'M5 12h14M12 5v14',less:'M5 12h14',full:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',close:'M5 5l14 14M19 5L5 19',exit:'M3 9h6V3M15 3v6h6M3 15h6v6M15 21v-6h6',hide:'M3 3l18 18 M9 5Q16 3 22 12l-3 4 M6 7l-4 5q6 9 14 6 M10 10a3 3 0 0 0 4 4',show:'M2 12q10-15 20 0q-10 15-20 0M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0',center:'M3 12h4M17 12h4M12 3v4M12 17v4M20 12a8 8 0 1 1-16 0a8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0a1 1 0 1 1 2 0',pictures:'M3 4h18v16H3Z M3 17l6-6 4 4 3-3 5 5 M17 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0',back:'M15 5l-7 7 7 7',forth:'M9 5l7 7-7 7',swipe:'M5 9l-3 3 3 3M19 9l3 3-3 3M2 12h20M14 5q-2-2-4 0M14 19q-2 2-4 0'}
 const art=n=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ico[n]+'"/></svg>'
@@ -68,7 +78,7 @@ $('pictures').innerHTML+='<span>看细节</span>';$('total').textContent=pad(roo
 if(!document.fullscreenEnabled)$('full').hidden=true
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{mask(true)}}
 document.onfullscreenchange=()=>{$('full').innerHTML=art(document.fullscreenElement?'exit':'full');$('full').title=document.fullscreenElement?'退出全屏':'全屏'}
-function mask(y){document.body.classList.toggle('quiet',y);$('reveal').hidden=!y;$('hint').classList.remove('on')}
+function mask(y){document.body.classList.toggle('quiet',y);$('reveal').hidden=!y;waitForIdle()}
 $('hide').onclick=()=>mask(true);$('reveal').onclick=()=>mask(false)
 let spotlight=false,ix=0,yaw=0,tilt=0,view=75,cache=-1,request=0,auto=false,frame=0,start=0,initYaw=0,touched=false,hasStarted=false,gl,prg,sw,texture,soft=false,broken=false;
 function setup(){
@@ -85,6 +95,40 @@ function setup(){
  for(const i of [gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_S])gl.texParameteri(gl.TEXTURE_2D,i,gl.CLAMP_TO_EDGE)
  for(const i of [gl.TEXTURE_MAG_FILTER,gl.TEXTURE_MIN_FILTER])gl.texParameteri(gl.TEXTURE_2D,i,gl.LINEAR)
 }
+
+const hint=$('hint'),contacts=new Set(),IDLE_MS=2000,FIRST_MS=8000
+let idleTimer=0,firstTimer=0
+hint.innerHTML=art('swipe')+(matchMedia('(pointer:coarse)').matches?'滑动环视 · 双指缩放 · 可横屏':'拖动环视 · 滚轮缩放')
+function canGuide(){
+ return hasStarted&&cache===ix&&!broken&&!auto&&!detail.open&&!document.hidden&&
+  !document.body.classList.contains('quiet')&&!contacts.size&&!$('veil').classList.contains('loading')
+}
+function hideGuide(){
+ clearTimeout(idleTimer);clearTimeout(firstTimer)
+ hint.classList.remove('on','resting')
+}
+function showGuide(first=false){
+ if(!canGuide())return
+ hint.classList.add('on')
+ if(first)firstTimer=setTimeout(waitForIdle,FIRST_MS)
+ else firstTimer=setTimeout(()=>{if(canGuide())hint.classList.add('resting')},FIRST_MS)
+}
+function waitForIdle(){
+ hideGuide()
+ if(canGuide())idleTimer=setTimeout(()=>showGuide(),IDLE_MS)
+}
+window.addEventListener('pointerdown',e=>{contacts.add(e.pointerId);hideGuide()},true)
+for(const type of ['pointercancel','pointerup'])window.addEventListener(type,e=>{
+ contacts.delete(e.pointerId);if(!contacts.size)waitForIdle()
+},true)
+window.addEventListener('wheel',waitForIdle,{capture:false,passive:true})
+window.addEventListener('keydown',waitForIdle)
+window.addEventListener('keyup',waitForIdle)
+function resumeGuide(){if(!hint.classList.contains('on'))waitForIdle()}
+window.addEventListener('resize',resumeGuide)
+window.addEventListener('blur',()=>{contacts.clear();hideGuide()})
+window.addEventListener('focus',resumeGuide)
+detail.addEventListener('close',waitForIdle)
 let oldPixels,iw,ih,late
 function project(w,h){
  const f=Math.tan(view*rad/2),c=Math.cos(tilt),s=Math.sin(tilt),k=iw/(Math.PI*2)
@@ -115,7 +159,7 @@ function home(){
  spotlight=false;$('turn').textContent=s[10]
  paint()
 }
-function fallback(){broken=true;$('fallback').src=data[rooms[ix][9][0]];$('fallback').hidden=false;stage.hidden=true;$('veil').classList.remove('loading');$('waiting').hidden=true;for(const k of ['center','less','more','turn','res'])$(k).hidden=true}
+function fallback(){hideGuide();broken=true;$('fallback').src=data[rooms[ix][9][0]];$('fallback').hidden=false;stage.hidden=true;$('veil').classList.remove('loading');$('waiting').hidden=true;for(const k of ['center','less','more','turn','res'])$(k).hidden=true}
 function upload(im){
  let src=im,limit=soft?4096:gl.getParameter(gl.MAX_TEXTURE_SIZE)
  if(soft||im.width>limit){
@@ -142,9 +186,9 @@ function playback(on){
  auto=on;start=0;cancelAnimationFrame(frame);$('progress').style.transform='scaleX(0)'
  $('auto').innerHTML=art(on?'pause':'play')+'<span>'+(on?'暂停导览':'自动导览')+'</span>'
  $('auto').setAttribute('aria-pressed',String(on));$('auto').title=on?'暂停导览':'自动导览';$('auto').setAttribute('aria-label',$('auto').title)
- if(on)frame=requestAnimationFrame(advance)
+ if(on){hideGuide();frame=requestAnimationFrame(advance)}else waitForIdle()
 }
-function stop(){if(auto)playback(false);$('hint').classList.remove('on')}
+function stop(){if(auto)playback(false);waitForIdle()}
 $('auto').onclick=()=>{if(!auto)home();playback(!auto)}
 function go(i,play=false){
  ix=(i+rooms.length)%rooms.length
@@ -155,20 +199,20 @@ function go(i,play=false){
  const active=nav.children[ix]
  nav.scrollTo({left:active.offsetLeft-nav.offsetLeft-(nav.clientWidth-active.clientWidth)/2,behavior:'smooth'})
  if(broken){fallback();if(play){cache=ix;playback(true)}return}
- $('hint').classList.remove('on');if(!hasStarted){$('fallback').hidden=false;$('fallback').src=data['t'+ix];stage.style.opacity=0}
+ hideGuide();if(!hasStarted){$('fallback').hidden=false;$('fallback').src=data['t'+ix];stage.style.opacity=0}
  $('veil').classList.add('loading')
  setTimeout(()=>{if(request===token&&cache!==ix)$('waiting').hidden=false},320)
  const im=new Image();let retry=0;im.onerror=()=>{if(token!==request)return;if(!retry++){im.src=(useSmall?'':'small')+data['v'+ix];return} $('veil').classList.remove('loading');$('waiting').hidden=false;$('waiting').textContent='全景载入失败，点下方场景重试';cache=-1}
  im.onload=()=>{
   if(token!==request)return
   try{upload(im);$('res').textContent=im.width>=6000?'HD':'360°';cache=ix;home();stage.style.opacity=1;$('fallback').hidden=true;$('waiting').hidden=true;$('veil').classList.remove('loading')
-   if(!hasStarted){hasStarted=true;$('hint').innerHTML=art('swipe')+(matchMedia('(pointer:coarse)').matches?'滑动环视 · 双指缩放 · 可横屏':'拖动环视 · 滚轮缩放');$('hint').classList.add('on');setTimeout(()=>$('hint').classList.remove('on'),3200)}
+   if(!hasStarted){hasStarted=true;showGuide(true)}else waitForIdle()
    if(play){yaw-=rad*13;paint();playback(true)} if(im.width<6000){const hd=new Image();hd.onload=()=>{if(token!==request||broken)return;try{upload(hd);paint();$('res').textContent='HD'}catch{}};hd.src=data['v'+ix]}
   }catch{fallback()}
  }
  const useSmall=matchMedia('(max-width: 900px), (pointer: coarse)').matches || navigator.connection?.saveData===true; im.src=(useSmall?'small':'')+data['v'+ix]
 }
-rooms.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<img alt=""><span>'+s[1]+'</span>';b.firstChild.src=data['t'+i];b.querySelector('span').dataset.num=pad(i+1);b.title=s[1];b.onclick=()=>go(i);nav.append(b)})
+rooms.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<img alt=""><span>'+s[1]+'</span>';b.firstChild.src=data['t'+i];b.title=s[1];b.onclick=()=>go(i);nav.append(b)})
 nav.onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();nav.scrollLeft+=e.deltaY}}
 $('turn').onclick=()=>{stop();if(spotlight)return home();spotlight=true;const s=rooms[ix];yaw=s[11]*rad;tilt=s[12]*rad;view=s[13];const aspect=innerWidth/innerHeight;if(ix===0){if(aspect<1)yaw=-59*rad;view=cap(2*Math.atan(.905/aspect)/rad,104,132)}else if(aspect<1)view=Math.min(106,view*1.3);$('turn').textContent='看全景';paint()}
 $('center').onclick=()=>{stop();home()}
@@ -202,7 +246,7 @@ function showpic(j){
  const n=arr[slide];photo.alt=$('caption').textContent=titles[n];photo.src=data[n]
  $('count').textContent=pad(slide+1)+' / '+pad(arr.length);resetPhoto()
 }
-$('pictures').onclick=()=>{stop();detail.showModal();showpic(0)}
+$('pictures').onclick=()=>{stop();hideGuide();detail.showModal();showpic(0)}
 $('back').onclick=()=>showpic(slide-1);$('forth').onclick=()=>showpic(slide+1)
 $('close').onclick=()=>detail.close();$('in').onclick=()=>resizePhoto(1.4);$('out').onclick=()=>resizePhoto(1/1.4);$('one').onclick=resetPhoto
 photo.onwheel=e=>{e.preventDefault();resizePhoto(Math.exp(cap(-e.deltaY,-100,100)*.002))}
@@ -210,7 +254,7 @@ touch(photo,(x,y)=>{dx+=x;dy+=y;align()},resizePhoto,(d,x,e)=>{
  if(d<5){if(z>1)resetPhoto();else{z=2;dx=innerWidth/2-e.clientX;dy=innerHeight/2-e.clientY;align()}}
  else if(z===1&&Math.abs(x)>60&&Math.abs(x)>.55*d)showpic(slide+(x<0?1:-1))
 })
-window.onresize=()=>{if(detail.open)align();if(cache===ix){stop();home()}}
+window.onresize=()=>{if(detail.open)align();if(cache===ix){if(auto)stop();home()}}
 window.onkeydown=e=>{
  const key=e.key
  if(detail.open){if(key==='ArrowRight')showpic(slide+1);if(key==='ArrowLeft')showpic(slide-1);return}
@@ -223,7 +267,7 @@ window.onkeydown=e=>{
 }
 stage.onwebglcontextlost=e=>{e.preventDefault();stop();fallback()}
 stage.onwebglcontextrestored=()=>{try{setup();broken=false;stage.hidden=false;for(const k of ['center','less','more','turn','res'])$(k).hidden=false;go(ix)}catch{fallback()}}
-document.onvisibilitychange=()=>{if(document.hidden&&auto)stop()}
+document.onvisibilitychange=()=>{if(document.hidden){contacts.clear();if(auto)stop();hideGuide()}else resumeGuide()}
 try{setup()}catch{broken=true}
 go(0)
 </script></body></html>
